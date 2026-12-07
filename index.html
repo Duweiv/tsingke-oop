@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面向对象程序设计 · 课程学习平台</title>
+<meta name="description" content="《面向对象程序设计》课程学习平台：课程资料、答题练习、学习统计与答疑反馈，单页切换、导航固定。山东师范大学。">
+<meta name="theme-color" content="#155eef">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/styles.css?v=202612071">
+<link rel="stylesheet" href="assets/landing.css?v=202612071">
+<link rel="stylesheet" href="assets/library.css?v=202612071">
+<link rel="stylesheet" href="assets/contact.css?v=202612071">
+<link rel="stylesheet" href="assets/code.css?v=202612071">
+<link rel="stylesheet" href="assets/import.css?v=202612071">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/nav.css?v=202612071">
+<link rel="stylesheet" href="assets/shell.css?v=202612071">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <img class="brand-logo" src="assets/logo.png" alt="面向对象程序设计徽标">
+    <span class="brand-text">
+      <strong>面向对象程序设计</strong>
+      <em>课程学习平台</em>
+    </span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="mainnav" id="mainnav" aria-label="主导航">
+    <a class="nav-item" href="#home"><span class="nav-link">首页</span></a>
+    <div class="nav-item has-menu">
+      <a class="nav-link" href="#library">课程资料
+        <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="submenu">
+        <a href="#library/slides"><i></i><span>课件讲义<em>6 章 · 499 页</em></span></a>
+        <a href="#library/mindmap"><i></i><span>思维导图<em>知识结构总览</em></span></a>
+        <a href="#library/review"><i></i><span>复习总结<em>期末考点与易错点</em></span></a>
+        <a href="#library/code"><i></i><span>范例代码<em>第 2 / 3 版教材源码</em></span></a>
+        <a href="#library/reading"><i></i><span>推荐阅读<em>教材与参考资料</em></span></a>
+      </div>
+    </div>
+    <div class="nav-item has-menu">
+      <a class="nav-link" href="#practice">答题练习
+        <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="submenu">
+        <a href="#practice/choice"><i></i><span>选择题<em><span data-pcount="choice">100</span> 题</em></span></a>
+        <a href="#practice/fill"><i></i><span>填空题<em><span data-pcount="fill">30</span> 题</em></span></a>
+        <a href="#practice/tf"><i></i><span>判断题<em><span data-pcount="tf">60</span> 题</em></span></a>
+        <a href="#practice/program"><i></i><span>程序设计题<em><span data-pcount="program">33</span> 题</em></span></a>
+      </div>
+    </div>
+    <a class="nav-item" href="#stats"><span class="nav-link">学习统计</span></a>
+    <div class="nav-item has-menu">
+      <a class="nav-link" href="#contact">联系我们
+        <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="submenu">
+        <a href="#contact/contact-info"><i></i><span>联系方式<em>教师邮箱与学院</em></span></a>
+        <a href="#contact/cooperation"><i></i><span>咨询合作<em>课程建设与交流</em></span></a>
+        <a href="#contact/correction"><i></i><span>勘误建议<em>习题与资料反馈</em></span></a>
+      </div>
+    </div>
+  </nav>
+  <div class="top-actions">
+    <form class="top-search" id="topSearchForm" role="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="topSearchInput" type="search" placeholder="搜索课件、资料、题目…" aria-label="搜索课程资料">
+    </form>
+    <div class="user-box" id="userBox"></div>
+    <div class="palette-wrap">
+      <button class="icon-btn" id="paletteBtn" title="切换配色主题" aria-label="切换配色主题">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a9 9 0 0 0 0 18h1.6a2.4 2.4 0 0 0 0-4.8H12a1.8 1.8 0 0 1 0-3.6h4.2A4.8 4.8 0 0 0 21 7.8 5.6 5.6 0 0 0 12 3Z"/>
+          <circle cx="7.6" cy="11" r=".9"/><circle cx="9.6" cy="7" r=".9"/><circle cx="14.2" cy="7.6" r=".9"/>
+        </svg>
+      </button>
+      <div class="palette-menu" id="paletteMenu" hidden>
+        <p>配色主题</p>
+        <button data-color-theme-set="qingjin"><i class="sw qingjin"></i>青衿 · 学术蓝</button>
+        <button data-color-theme-set="cangjia"><i class="sw cangjia"></i>苍葭 · 青碧</button>
+        <button data-color-theme-set="xiangye"><i class="sw xiangye"></i>缃叶 · 秋金</button>
+        <button data-color-theme-set="zichen"><i class="sw zichen"></i>紫宸 · 紫微</button>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.8 13.2A8.4 8.4 0 0 1 10.8 3.2a8.4 8.4 0 1 0 10 10Z"/>
+        <path d="M17.8 4.2v2M16.8 5.2h2"/>
+      </svg>
+    </button>
+    <button class="btn ghost sm" id="exportBtn">导出</button>
+    <a class="btn primary" href="#library">开始学习
+      <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="app">
+  <section class="spa-view" id="spa-home">
+
+  <section class="hero home-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">山东师范大学 · 课程学习平台</p>
+      <h1>面向对象程序设计<br><span>课程学习平台</span></h1>
+      <p class="hero-sub">课件讲义、思维导图、复习指导、教材源码与在线练习集中于此。按章节系统学习，随时查阅资料，自测巩固理解。</p>
+      <div class="hero-actions">
+        <a class="btn primary lg" href="#library" target="_top">浏览课程资料
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost lg" href="#practice" target="_top">进入答题练习</a>
+      </div>
+      <ul class="hero-tags">
+        <li>6 章课件 · 499 页</li>
+        <li><span data-qtotal>223</span> 道自测题</li>
+        <li>两版教材源码</li>
+      </ul>
+      <p class="hero-meta">课程建设：朱传凯（学号 202511160134）· 山东师范大学</p>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="course-panel">
+        <div class="cp-head">
+          <span>课程章节</span>
+          <b>6 章 · 499 页</b>
+        </div>
+        <ul class="cp-list">
+          <li><i>01</i><span>面向对象及 C++ 概述</span><em>62 页</em></li>
+          <li><i>02</i><span>C++ 对 C 的改进和扩展</span><em>120 页</em></li>
+          <li><i>03</i><span>类和对象</span><em>128 页</em></li>
+          <li><i>04</i><span>类中数据的共享和保护</span><em>42 页</em></li>
+          <li><i>05</i><span>继承性</span><em>65 页</em></li>
+          <li><i>06</i><span>多态性</span><em>82 页</em></li>
+        </ul>
+        <div class="cp-foot">课件 · 思维导图 · 复习指导 · 源码</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <div class="section-head">
+      <p class="kicker">课程数据</p>
+      <h2>用数据看课程建设</h2>
+      <p>章节篇幅、题型构成与知识覆盖一目了然，学习重点心中有数。</p>
+    </div>
+    <div class="dash-grid reveal">
+      <div class="dash-card radar-card">
+        <div class="dash-head"><span>知识覆盖雷达</span><em>KNOWLEDGE MAP</em></div>
+        <div class="radar-wrap">
+          <svg id="radarSvg" viewBox="0 0 320 300" role="img" aria-label="课程知识覆盖雷达图"></svg>
+        </div>
+        <ul class="radar-legend">
+          <li><i class="lg-blue"></i>题库知识分布</li>
+          <li><i class="lg-cyan"></i>章节覆盖</li>
+        </ul>
+      </div>
+      <div class="dash-col">
+        <div class="dash-card">
+          <div class="dash-head"><span>题型分布</span><em>QUESTION MIX</em></div>
+          <div class="type-bars" id="typeBars">
+            <div class="type-row"><span>单选题</span><div class="tbar"><i data-pbar="choice" style="--w:100%"></i></div><b data-pcount="choice">100</b></div>
+            <div class="type-row"><span>填空题</span><div class="tbar"><i data-pbar="fill" style="--w:30%"></i></div><b data-pcount="fill">30</b></div>
+            <div class="type-row"><span>判断题</span><div class="tbar"><i data-pbar="tf" style="--w:60%"></i></div><b data-pcount="tf">60</b></div>
+            <div class="type-row"><span>程序设计</span><div class="tbar"><i data-pbar="program" style="--w:33%"></i></div><b data-pcount="program">33</b></div>
+          </div>
+        </div>
+        <div class="dash-card metrics">
+          <div class="metric"><strong data-count="499">0</strong><span>页讲义</span></div>
+          <div class="metric"><strong data-count="223" data-qtotal>0</strong><span>道自测题</span></div>
+          <div class="metric"><strong data-count="32">0</strong><span>张运行截图</span></div>
+          <div class="metric"><strong data-count="2">0</strong><span>套教材源码</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-card chapter-card-dash reveal">
+      <div class="dash-head"><span>章节篇幅</span><em>CHAPTER PAGES</em></div>
+      <div class="chapter-bars" id="chapterBars">
+        <div class="ch-row"><span>第 1 章 概述</span><div class="cbar"><i style="--w:48%"></i></div><b>62 页</b></div>
+        <div class="ch-row"><span>第 2 章 C++ 改进</span><div class="cbar"><i style="--w:94%"></i></div><b>120 页</b></div>
+        <div class="ch-row"><span>第 3 章 类和对象</span><div class="cbar"><i style="--w:100%"></i></div><b>128 页</b></div>
+        <div class="ch-row"><span>第 4 章 共享与保护</span><div class="cbar"><i style="--w:33%"></i></div><b>42 页</b></div>
+        <div class="ch-row"><span>第 5 章 继承性</span><div class="cbar"><i style="--w:51%"></i></div><b>65 页</b></div>
+        <div class="ch-row"><span>第 6 章 多态性</span><div class="cbar"><i style="--w:64%"></i></div><b>82 页</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" class="section">
+    <div class="section-head">
+      <p class="kicker">课程内容</p>
+      <h2>六个章节，循序渐进</h2>
+      <p>从面向对象思想与 C++ 语言基础，到封装、继承与多态三大特征，按章节组织课件与练习。</p>
+    </div>
+    <div class="chapter-grid">
+      <a class="chapter-card reveal" href="#library/slides" target="_top">
+        <div class="ch-cover"><img src="library/thumbs/ch1.jpg" alt="第 1 章课件封面" loading="lazy"><span class="ch-no">01</span></div>
+        <div class="ch-body"><h3>面向对象及 C++ 概述</h3><p>从面向过程到面向对象，认识类、对象与 C++ 程序结构。</p><em>62 页</em></div>
+      </a>
+      <a class="chapter-card reveal" href="#library/slides" target="_top">
+        <div class="ch-cover"><img src="library/thumbs/ch2.jpg" alt="第 2 章课件封面" loading="lazy"><span class="ch-no">02</span></div>
+        <div class="ch-body"><h3>C++ 对 C 的改进和扩展</h3><p>引用、函数重载、默认参数、动态内存与命名空间。</p><em>120 页</em></div>
+      </a>
+      <a class="chapter-card reveal" href="#library/slides" target="_top">
+        <div class="ch-cover"><img src="library/thumbs/ch3.jpg" alt="第 3 章课件封面" loading="lazy"><span class="ch-no">03</span></div>
+        <div class="ch-body"><h3>类和对象</h3><p>类的定义、构造与析构、对象数组、对象指针与 this 指针。</p><em>128 页</em></div>
+      </a>
+      <a class="chapter-card reveal" href="#library/slides" target="_top">
+        <div class="ch-cover"><img src="library/thumbs/ch4.jpg" alt="第 4 章课件封面" loading="lazy"><span class="ch-no">04</span></div>
+        <div class="ch-body"><h3>类中数据的共享和保护</h3><p>静态成员、友元、const 成员与常对象。</p><em>42 页</em></div>
+      </a>
+      <a class="chapter-card reveal" href="#library/slides" target="_top">
+        <div class="ch-cover"><img src="library/thumbs/ch5.jpg" alt="第 5 章课件封面" loading="lazy"><span class="ch-no">05</span></div>
+        <div class="ch-body"><h3>继承性</h3><p>派生类、继承方式、构造析构顺序与多重继承。</p><em>65 页</em></div>
+      </a>
+      <a class="chapter-card reveal" href="#library/slides" target="_top">
+        <div class="ch-cover"><img src="library/thumbs/ch6.jpg" alt="第 6 章课件封面" loading="lazy"><span class="ch-no">06</span></div>
+        <div class="ch-body"><h3>多态性</h3><p>虚函数、抽象类、动态绑定与运算符重载。</p><em>82 页</em></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="features" class="section reveal">
+    <div class="section-head">
+      <p class="kicker">平台特色</p>
+      <h2>从资料到练习，一站式学习</h2>
+      <p>围绕课程学习链路设计：查资料、读源码、做练习、看统计、提反馈。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="ficon blue"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4"/></svg></div>
+        <h3>在线资料库</h3>
+        <p>课件、导图与复习指导内置 PDF 阅读器，翻页、缩放、下载一步完成，无需安装软件。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon green"><svg viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg></div>
+        <h3>源码高亮阅读</h3>
+        <p>教材源码逐文件浏览，C++ 语法高亮与行号，支持深海、暗夜、浅色三套配色切换。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon sky"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
+        <h3>分题型自测</h3>
+        <p>单选、填空、判断与程序设计四类题型，答对自动跳题、答错停留解析，复习节奏清晰。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon amber"><svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></div>
+        <h3>学习统计</h3>
+        <p>完成度、正确率、连续学习天数、题型与难度分布实时汇总，随时了解掌握情况。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon red"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg></div>
+        <h3>错题与收藏</h3>
+        <p>答错的题目自动进入错题本，重点题可收藏，支持随机 20 题快速强化。</p>
+      </article>
+      <article class="feature">
+        <div class="ficon violet"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>勘误与答疑</h3>
+        <p>课程咨询、习题勘误与平台建议可直接反馈给授课教师，帮助课程持续改进。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="resources" class="section reveal">
+    <div class="section-head">
+      <p class="kicker">课程资料</p>
+      <h2>学习资料，分类查阅</h2>
+      <p>所有资料支持在线预览，课件与讲义可在阅读器中翻页、缩放与下载。</p>
+    </div>
+    <div class="resource-grid">
+      <a class="resource-card" href="#library/slides" target="_top">
+        <div class="rc-icon blue"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4"/></svg></div>
+        <h3>课件讲义</h3>
+        <p>6 章课堂讲义，499 页核心内容，按章节在线阅读。</p>
+        <span class="rc-more">进入课件 →</span>
+      </a>
+      <a class="resource-card" href="#library/mindmap" target="_top">
+        <div class="rc-icon violet"><svg viewBox="0 0 24 24"><path d="M12 4v6m0 0-6 4m6-4 6 4M6 14v4m12-4v4"/><circle cx="12" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg></div>
+        <h3>思维导图</h3>
+        <p>用一张图梳理全书知识结构，快速建立概念框架。</p>
+        <span class="rc-more">查看导图 →</span>
+      </a>
+      <a class="resource-card" href="#library/review" target="_top">
+        <div class="rc-icon amber"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>复习总结</h3>
+        <p>期末复习综合指导，归纳考点、易错点与典型题型。</p>
+        <span class="rc-more">开始复习 →</span>
+      </a>
+      <a class="resource-card" href="#library/code" target="_top">
+        <div class="rc-icon green"><svg viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg></div>
+        <h3>范例代码</h3>
+        <p>第 2 / 3 版教材配套源码，逐文件查看、复制与下载。</p>
+        <span class="rc-more">浏览源码 →</span>
+      </a>
+      <a class="resource-card" href="#library/reading" target="_top">
+        <div class="rc-icon sky"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2z"/></svg></div>
+        <h3>推荐阅读</h3>
+        <p>课程教材与延伸参考资料，配套学习建议。</p>
+        <span class="rc-more">查看书目 →</span>
+      </a>
+      <a class="resource-card" href="#practice" target="_top">
+        <div class="rc-icon red"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
+        <h3>在线自测</h3>
+        <p><span data-qtotal>223</span> 道题覆盖四种题型，即时判分与解析，巩固章节理解。</p>
+        <span class="rc-more">开始自测 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="path" class="section reveal">
+    <div class="start-panel">
+      <div class="start-copy">
+        <p class="kicker">学习路径</p>
+        <h2>三步开始课程学习</h2>
+        <ol class="steps">
+          <li><b>通读章节资料</b><span>从课件讲义建立概念，配合思维导图梳理结构。</span></li>
+          <li><b>动手练习与阅读源码</b><span>按题型自测，对照教材源码理解实现细节。</span></li>
+          <li><b>复习与统计复盘</b><span>用复习指导查漏补缺，在学习统计中查看掌握情况。</span></li>
+        </ol>
+        <a class="btn primary lg" href="#library" target="_top">进入课程资料库
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <aside class="start-note">
+        <h3>课程自测</h3>
+        <p>平台内置 <span data-qtotal>223</span> 道自测题，覆盖单选、填空、判断与程序设计。答对自动进入下一题，答错停留解析，学习进度保存在本机。</p>
+        <a class="btn ghost sm" href="#practice" target="_top" style="margin-top:12px">进入答题练习</a>
+        <h3>学习支持</h3>
+        <p>课程咨询、习题勘误或平台建议，可通过「联系我们」向授课教师反馈。</p>
+        <a class="btn ghost sm" href="#contact" target="_top" style="margin-top:12px">联系我们</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="team" class="section reveal">
+    <div class="section-head">
+      <p class="kicker">课程建设</p>
+      <h2>建设者与版权</h2>
+      <p>本平台是《面向对象程序设计》课程的学习与资源建设平台，由课程团队持续建设与维护。</p>
+    </div>
+    <div class="team-row build-row">
+      <div class="build-card">
+        <span class="avatar">朱</span>
+        <div>
+          <b>朱传凯</b>
+          <em>课程建设 · 学号 202511160134</em>
+          <a href="mailto:1955126156@qq.com">1955126156@qq.com</a>
+        </div>
+      </div>
+      <div class="copyright-card">
+        <h3>版权说明</h3>
+        <p>本平台及配套《面向对象程序设计综合辅导与练习》资料版权归朱传凯（学号 202511160134）所有，仅供课程学习使用。未经作者书面许可，不得用于商业出版、复制、发行或网络传播。</p>
+      </div>
+      <a class="team-contact" href="#contact" target="_top">
+        <span>课程咨询 · 习题勘误 · 平台建议</span>
+        <b>联系我们 →</b>
+      </a>
+    </div>
+  </section>
+
+  </section>
+
+  <section class="spa-view" id="spa-library" hidden>
+
+  <section class="lib-hero">
+    <div class="lib-hero-copy">
+      <p class="eyebrow">COURSE LIBRARY · 课程资料中心</p>
+      <h1>课程知识库</h1>
+      <p class="lib-sub">课件讲义、思维导图、复习指导与教材源码集中归档。支持在线预览，也可一键下载离线查阅。</p>
+      <div class="lib-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="libSearch" type="search" placeholder="搜索课件、章节或资料名称…" aria-label="搜索资料">
+        <button id="clearSearch" class="clear-btn" hidden aria-label="清空搜索">×</button>
+      </div>
+      <div class="imp-actions">
+        <button class="btn ghost sm" id="impPickTop">
+          <svg viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          导入 Markdown 资料
+        </button>
+        <span style="font-size:12px;color:var(--faint);align-self:center">本地解析 · 文件不会上传</span>
+      </div>
+    </div>
+    <div class="lib-hero-stats" id="heroStats">
+      <div class="hstat"><strong>6</strong><span>章课件讲义</span></div>
+      <div class="hstat"><strong>499</strong><span>页 PDF 内容</span></div>
+      <div class="hstat"><strong>12</strong><span>项学习资料</span></div>
+      <div class="hstat"><strong>2</strong><span>套教材源码</span></div>
+    </div>
+  </section>
+
+  <nav class="lib-tabs" id="libTabs" aria-label="资料分类">
+    <button class="lib-tab is-on" data-cat="all">全部</button>
+    <button class="lib-tab" data-cat="slides">课件讲义</button>
+    <button class="lib-tab" data-cat="mindmap">思维导图</button>
+    <button class="lib-tab" data-cat="review">复习总结</button>
+    <button class="lib-tab" data-cat="reading">推荐阅读</button>
+    <button class="lib-tab" data-cat="code">范例代码</button>
+    <button class="lib-tab" data-cat="imported">导入资料</button>
+  </nav>
+
+  <section class="lib-body">
+    <!-- Markdown 本地导入：纯前端解析，文件仅存于浏览器内存 -->
+    <section class="imp-zone" id="impZone" aria-label="导入 Markdown 资料与题目">
+      <div class="imp-copy">
+        <span class="imp-badge">LOCAL PARSER · 纯前端</span>
+        <h2>导入 Markdown 资料 / 题目</h2>
+        <p>支持 .md / .markdown / .txt。导入后立即在“导入资料”中渲染阅读；若文件包含题目格式，还会自动并入在线题库，练习与统计同步更新。文件只在本次浏览器的内存中解析，不会上传到任何服务器，刷新页面即清空。</p>
+        <div class="imp-actions">
+          <button class="btn primary sm" id="impPick">选择文件</button>
+          <button class="btn ghost sm" id="impClear" hidden>清空导入</button>
+          <input id="impFile" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden>
+        </div>
+      </div>
+      <div class="imp-drop" id="impDrop" role="button" tabindex="0" aria-label="拖拽 Markdown 文件到此处">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <p>把 Markdown 文件拖到这里</p>
+        <small>支持多文件 · 单文件 ≤ 4 MB · 仅保存在本机内存</small>
+      </div>
+      <ul class="imp-list" id="impList"></ul>
+    </section>
+    <div id="libSections" class="lib-sections"></div>
+    <div class="lib-empty" id="libEmpty" hidden>
+      <div class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <h3>没有找到相关资料</h3>
+      <p>试试更换关键词，或切换上方分类。</p>
+    </div>
+  </section>
+
+  </section>
+
+  <section class="spa-view" id="spa-practice" hidden>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-block">
+      <p class="side-label">学习导航</p>
+      <nav class="side-nav" id="sideNav">
+        <button class="side-link is-active" data-view="home"><span class="dot"></span>学习概览</button>
+        <button class="side-link" data-part="choice"><span class="dot"></span>单选题 <i data-pcount="choice">100</i></button>
+        <button class="side-link" data-part="fill"><span class="dot"></span>填空题 <i data-pcount="fill">30</i></button>
+        <button class="side-link" data-part="tf"><span class="dot"></span>判断题 <i data-pcount="tf">60</i></button>
+        <button class="side-link" data-part="program"><span class="dot"></span>程序设计题 <i data-pcount="program">33</i></button>
+      </nav>
+    </div>
+    <div class="side-block">
+      <p class="side-label">强化训练</p>
+      <nav class="side-nav">
+        <button class="side-link" data-mode="random"><span class="dot amber"></span>随机 20 题</button>
+        <button class="side-link" data-mode="wrong"><span class="dot red"></span>错题本 <i id="wrongCount">0</i></button>
+        <button class="side-link" data-mode="bookmark"><span class="dot violet"></span>我的收藏 <i id="bookmarkCount">0</i></button>
+      </nav>
+    </div>
+    <div class="side-progress">
+      <div class="ring" id="sideRing" style="--p:0">
+        <span>0%</span>
+      </div>
+      <div>
+        <strong>总体进度</strong>
+        <p><b id="doneCount">0</b> / <span data-qtotal>223</span> 题</p>
+      </div>
+    </div>
+    <p class="side-foot">数据仅保存在本机浏览器<br>可随时导出备份</p>
+  </aside>
+
+  <main class="main" id="main">
+    <!-- 概览 -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">在线习题集 · 课程自测</p>
+          <h1>面向对象程序设计<br><span>答题通关，牛刀小试</span></h1>
+          <p class="hero-sub"><span data-qtotal>223</span> 道精选题目，覆盖封装、继承、多态与 C++ 语法细节。随时作答、即时解析、进度可追踪。</p>
+          <div class="hero-actions">
+            <button class="btn primary lg" id="startBtn">开始练习
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <button class="btn ghost lg" data-mode="random">随机测试</button>
+          </div>
+          <div class="hero-meta">
+            <span>课程建设：朱传凯 · 学号 202511160134</span>
+            <span>山东师范大学</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-dots"><i></i><i></i><i></i></div>
+            <pre><span class="k">class</span> <span class="t">Student</span> {
+  <span class="k">public</span>:
+    <span class="f">Student</span>(<span class="k">const</span> string&amp; n);
+    <span class="k">virtual</span> <span class="k">void</span> <span class="f">show</span>() <span class="k">const</span>;
+  <span class="k">private</span>:
+    string name;
+    <span class="k">double</span> score;
+};</pre>
+            <div class="code-glow"></div>
+          </div>
+          <div class="float-chip chip-a">封装</div>
+          <div class="float-chip chip-b">继承</div>
+          <div class="float-chip chip-c">多态</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="ring big" id="heroRing" style="--p:0"><span>0%</span></div>
+          <div><p>完成进度</p><h3 id="statDone">0 / 223</h3></div>
+        </div>
+        <div class="stat-card">
+          <div><p>正确率</p><h3 id="statAcc">—</h3><small id="statAccSub">完成题目后自动计算</small></div>
+        </div>
+        <div class="stat-card">
+          <div><p>连续学习</p><h3><span id="statStreak">0</span> 天</h3><small>每天作答即计入</small></div>
+        </div>
+        <div class="stat-card">
+          <div><p>待复习错题</p><h3 id="statWrong">0</h3><small>来自错题本</small></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">按题型练习 <span>Choose your path</span></h2>
+      <div class="part-grid" id="partGrid"></div>
+
+      <div class="tip-banner">
+        <div class="tip-icon">✦</div>
+        <div>
+          <strong>学习建议</strong>
+          <p>先完成单选与判断题建立概念框架，再用填空题巩固术语，最后集中训练程序设计题。每道题都可以随时查看解析与拓展提示。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 练习 -->
+    <section class="view" id="view-practice" hidden>
+      <div class="practice-top">
+        <div class="crumbs" id="crumbs">单选题 · 第 1 题</div>
+        <div class="practice-tools">
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索题干、知识点…">
+          </div>
+          <button class="btn ghost sm" id="filterBtn">筛选</button>
+        </div>
+      </div>
+      <div class="filters" id="filters" hidden>
+        <div class="filter-row"><span>难度</span>
+          <button class="chip" data-diff="1">★ 基础</button>
+          <button class="chip" data-diff="2">★★ 进阶</button>
+          <button class="chip" data-diff="3">★★★ 挑战</button>
+        </div>
+        <div class="filter-row"><span>状态</span>
+          <button class="chip" data-status="todo">未作答</button>
+          <button class="chip" data-status="wrong">答错</button>
+          <button class="chip" data-status="done">已作答</button>
+          <button class="chip" data-status="bookmark">已收藏</button>
+        </div>
+      </div>
+      <div class="progress-line"><i id="listProgress"></i></div>
+      <div class="practice-body">
+        <div class="practice-main">
+          <div id="cardHost" class="card-host"></div>
+          <div class="pager">
+            <button class="btn ghost" id="prevBtn">上一题</button>
+            <span id="pagerInfo">1 / 100</span>
+            <button class="btn primary" id="nextBtn">下一题</button>
+          </div>
+        </div>
+        <aside class="qgrid-panel">
+          <div class="qgrid-head"><h4>题目导航</h4><span id="qgridMeta"></span></div>
+          <div id="qgrid" class="qgrid"></div>
+          <div class="qgrid-legend"><i class="lg-ok"></i>正确 <i class="lg-bad"></i>错误 <i class="lg-todo"></i>未答</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 统计 -->
+    <section class="view" id="view-stats" hidden>
+      <h1 class="page-title">学习统计 <span>Your progress, at a glance</span></h1>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="ring big" id="statsRing" style="--p:0"><span>0%</span></div><div><p>总完成度</p><h3 id="statsDone">0 / 223</h3></div></div>
+        <div class="stat-card"><div><p>总正确率</p><h3 id="statsAcc">—</h3><small>基于已作答题目</small></div></div>
+        <div class="stat-card"><div><p>已收藏</p><h3 id="statsBookmark">0</h3><small>随时回看</small></div></div>
+        <div class="stat-card"><div><p>错题</p><h3 id="statsWrong">0</h3><small>建议优先复习</small></div></div>
+      </div>
+      <div class="panel-grid">
+        <div class="panel">
+          <h3>各题型完成情况</h3>
+          <div id="partBars" class="bars"></div>
+        </div>
+        <div class="panel">
+          <h3>难度分布</h3>
+          <div id="diffBars" class="bars"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>最近作答</h3>
+        <div id="recentList" class="recent"></div>
+      </div>
+      <div class="panel" id="classPanel" hidden>
+        <div class="panel-head">
+          <h3>班级统计</h3>
+          <select id="classSelect" class="select"></select>
+        </div>
+        <div class="class-summary" id="classSummary"></div>
+        <div class="class-table" id="classTable"></div>
+        <div class="q-compare" id="qCompare"></div>
+      </div>
+    </section>
+  </main>
+</div>
+  </section>
+
+  <section class="spa-view" id="spa-contact" hidden>
+  <section class="contact-hero">
+    <p class="eyebrow">CONTACT · 课程支持</p>
+    <h1>联系我们</h1>
+    <p>课程咨询、教学合作、习题勘误与平台建议，欢迎随时联系课程团队。</p>
+  </section>
+
+  <section class="contact-top" id="contact-info">
+    <div class="teacher-strip">
+      <span class="tc-avatar">朱</span>
+      <div class="ts-main">
+        <h2>朱传凯</h2>
+        <p>课程建设 · 学号 202511160134 · 山东师范大学计算机与人工智能学院</p>
+        <div class="ts-meta">
+          <a href="mailto:1955126156@qq.com">1955126156@qq.com</a>
+          <span>面向对象程序设计</span>
+        </div>
+      </div>
+      <div class="scope-inline">
+        <span>反馈范围</span>
+        <div class="scope-chips">
+          <i><b class="dot blue"></b>课程咨询</i>
+          <i><b class="dot amber"></b>习题勘误</i>
+          <i><b class="dot green"></b>平台建议</i>
+        </div>
+      </div>
+      <button class="btn ghost sm" id="copyEmail">复制邮箱</button>
+    </div>
+  </section>
+
+  <section class="contact-modules">
+    <article class="module-card" id="cooperation">
+      <div class="mc-icon blue"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="mc-body">
+        <h2>咨询合作</h2>
+        <p>面向兄弟院校与课程团队开放交流：课程资源建设经验、面向对象程序设计教学设计、在线习题与学习平台的使用方式，均可来信沟通；也欢迎就课程共建、资源共享与教学研究提出合作意向。</p>
+        <a class="btn ghost sm" href="#contact-form" id="toCoop">填写合作咨询</a>
+      </div>
+    </article>
+
+    <article class="module-card" id="correction">
+      <div class="mc-icon amber"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="mc-body">
+        <h2>勘误建议</h2>
+        <p>发现题干、选项、答案或解析有误？请注明题型、题号与具体位置，并说明判断依据。课程团队会逐条核对，修订结果将同步更新到在线题库与资料库。</p>
+        <a class="btn ghost sm" href="#contact-form" id="toCorrection">提交勘误反馈</a>
+      </div>
+    </article>
+
+    <article class="module-card" id="platform">
+      <div class="mc-icon green"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4"/></svg></div>
+      <div class="mc-body">
+        <h2>平台建议</h2>
+        <p>页面显示、资料预览或练习功能出现问题时，请描述所用设备与浏览器，并附上所需资料名称，便于快速定位。</p>
+        <a class="btn ghost sm" href="#contact-form" id="toPlatform">提交使用建议</a>
+      </div>
+    </article>
+  </section>
+
+
+  <section class="contact-form-section" id="contact-form">
+    <div class="form-card">
+      <div class="cf-head">
+        <p class="kicker">发送信息</p>
+        <h2>告诉我们你的问题</h2>
+        <p>填写后点击提交，将打开邮件客户端并自动填入内容，发送至课程邮箱。</p>
+      </div>
+      <form id="contactForm" class="cf-form" novalidate>
+        <div class="field-row">
+          <label>反馈类型
+            <select name="type" required>
+              <option value="咨询合作">咨询合作</option>
+              <option value="勘误建议">勘误建议</option>
+              <option value="平台建议">平台建议</option>
+              <option value="其他问题">其他问题</option>
+            </select>
+          </label>
+          <label>你的姓名
+            <input name="name" required placeholder="请输入姓名">
+          </label>
+        </div>
+        <div class="field-row">
+          <label>学号（选填）
+            <input name="sid" inputmode="numeric" placeholder="用于核对班级信息">
+          </label>
+          <label>联系方式（选填）
+            <input name="contact" placeholder="邮箱或手机号">
+          </label>
+        </div>
+        <label class="field-full">信息内容
+          <textarea name="content" rows="6" required placeholder="请描述你的问题或建议；若为习题勘误，请注明题号与具体位置。"></textarea>
+        </label>
+        <div class="cf-actions">
+          <p class="cf-hint">提交后将调用本机邮件客户端，不会上传任何数据。</p>
+          <button class="btn primary lg" type="submit">提交并发送邮件</button>
+        </div>
+        <p class="cf-error" id="cfError" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="section-head">
+      <p class="kicker">常见问题</p>
+      <h2>联系前可以先看看</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>资料无法在线预览？</h3>
+        <p>请使用较新的浏览器；也可在资料卡片上直接下载后查看。若仍失败，请反馈资料名称。</p>
+      </div>
+      <div class="faq-item">
+        <h3>学习进度会丢失吗？</h3>
+        <p>答题记录保存在当前浏览器本地。清除浏览器数据或更换设备后不会自动同步，建议使用导出功能备份。</p>
+      </div>
+      <div class="faq-item">
+        <h3>发现题目答案有误？</h3>
+        <p>请通过表单选择「习题勘误」，注明题号、题型与你的判断，便于课程团队核对修订。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/logo.png" alt="">
+    <div>
+      <strong>面向对象程序设计 · 课程学习平台</strong>
+      <span>课程建设：朱传凯（学号 202511160134）· 山东师范大学</span>
+    </div>
+  </div>
+  <p class="footer-note">© 2026 朱传凯（学号 202511160134）版权所有。资料仅供课程学习使用，未经作者书面许可不得用于商业出版、复制或发行。</p>
+</footer>
+
+<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog">
+  <div class="viewer-bar">
+    <div class="viewer-title" id="viewerTitle">资料预览</div>
+    <div class="viewer-tools">
+      <button class="vbtn" id="zoomOut" title="缩小" aria-label="缩小">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      </button>
+      <span class="vzoom" id="zoomLabel">100%</span>
+      <button class="vbtn" id="zoomIn" title="放大" aria-label="放大">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <span class="vdivider"></span>
+      <button class="vbtn" id="prevPage" title="上一页" aria-label="上一页">
+        <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <span class="vpage"><input id="pageInput" inputmode="numeric" value="1"> / <b id="pageTotal">1</b></span>
+      <button class="vbtn" id="nextPage" title="下一页" aria-label="下一页">
+        <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <span class="vdivider"></span>
+      <button class="vbtn" id="laserBtn" title="激光笔（快捷键 L）" aria-label="激光笔">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m14 10 6-6M4 20l3-3"/></svg>
+      </button>
+      <button class="vbtn" id="presentBtn" title="全屏演示" aria-label="全屏演示">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+      <a class="vbtn" id="viewerDownload" title="下载" aria-label="下载" download>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </a>
+      <a class="vbtn" id="viewerNewtab" title="新窗口打开" aria-label="新窗口打开" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+      </a>
+      <button class="vbtn close" id="viewerClose" title="关闭" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <canvas id="laserCanvas" aria-hidden="true"></canvas>
+  <div class="viewer-body" id="viewerBody">
+    <aside class="pdf-thumbs" id="pdfThumbs" aria-label="页面缩略图"></aside>
+    <div class="pdf-pages" id="pdfPages"></div>
+    <div class="viewer-state" id="viewerState">
+      <div class="spinner"></div>
+      <p id="viewerStateText">正在加载资料…</p>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+  <div class="lb-bar">
+    <span class="lb-title" id="lightboxCaption"></span>
+    <div class="lb-tools">
+      <button class="vbtn" id="lbZoomOut" title="缩小" aria-label="缩小">−</button>
+      <span class="lb-zoom" id="lbZoomLabel">100%</span>
+      <button class="vbtn" id="lbZoomIn" title="放大" aria-label="放大">+</button>
+      <a class="vbtn" id="lbDownload" title="下载图片" download>下载</a>
+      <button class="vbtn close" id="lightboxClose" title="关闭" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lightboxImg" alt=""></div>
+</div>
+<div class="code-modal" id="codeModal" hidden role="dialog" aria-modal="true">
+  <div class="code-shell">
+    <header class="code-top">
+      <div class="code-title" id="codeTitle">教材源代码</div>
+      <div class="code-actions">
+        <span class="theme-pick">
+          <button class="theme-btn" title="切换代码配色">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="12" cy="15" r="1"/></svg>
+            配色
+          </button>
+          <span class="theme-list" hidden>
+            <button data-code-theme-set="ocean"><i class="theme-swatch ocean"></i>深海</button>
+            <button data-code-theme-set="midnight"><i class="theme-swatch midnight"></i>暗夜</button>
+            <button data-code-theme-set="light"><i class="theme-swatch light"></i>浅色</button>
+          </span>
+        </span>
+        <a class="btn ghost sm" id="codeZip" download>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          下载全部源码
+        </a>
+        <button class="vbtn close" id="codeClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="code-body">
+      <aside class="code-side">
+        <div class="code-side-head">章节目录</div>
+        <div class="code-chapters" id="codeChapters"></div>
+        <div class="code-side-head files">文件</div>
+        <div class="code-search"><input id="codeSearch" type="search" placeholder="搜索文件…"></div>
+        <div class="code-files" id="codeFiles"></div>
+      </aside>
+      <section class="code-main">
+        <div class="code-filebar">
+          <span id="codeFilename">请选择文件</span>
+          <div>
+            <button class="btn ghost sm" id="codeCopy" hidden>复制代码</button>
+            <a class="btn ghost sm" id="codeDownloadOne" hidden download>下载文件</a>
+          </div>
+        </div>
+        <pre class="code-pre line-numbers"><code id="codeContent" class="language-cpp">从左侧选择章节与文件查看源码。</code></pre>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="modal auth-modal" id="authModal" hidden>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="assets/logo.png" alt="课程徽标">
+      <h2>加入 OOP 习题集</h2>
+      <p>登录后可跨设备同步作答记录，教师可按班级查看每道题的得分情况。</p>
+      <ul>
+        <li>学号即账号，名单学生初始密码为「姓名全拼@2026」</li>
+        <li>作答记录与错题本自动同步</li>
+        <li>班级维度统计与跨班题目对比</li>
+      </ul>
+    </div>
+    <div class="auth-form">
+      <div class="auth-tabs"><button data-tab="login" class="on">登录</button><button data-tab="register">注册</button></div>
+      <form id="loginForm" class="form">
+        <label>学号<input name="student_id" inputmode="numeric" autocomplete="username" required placeholder="请输入学号"></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" required placeholder="姓名全拼@2026"></label>
+        <button class="btn primary lg" type="submit">登录</button>
+        <p class="form-hint">未注册？切换到「注册」完善姓名、学号、手机号与班级。</p>
+      </form>
+      <form id="registerForm" class="form" hidden>
+        <label>真实姓名<input name="name" required placeholder="与选课名单一致"></label>
+        <label>学号<input name="student_id" inputmode="numeric" required placeholder="登录账号"></label>
+        <label>手机号<input name="phone" inputmode="tel" required placeholder="11 位手机号"></label>
+        <label>班级<select name="class" id="registerClass" required></select></label>
+        <label>登录密码<input name="password" type="password" minlength="6" required placeholder="至少 6 位，可用 姓名全拼@2026"></label>
+        <button class="btn primary lg" type="submit">完成注册</button>
+      </form>
+      <p class="form-error" id="authError"></p>
+    </div>
+  </div>
+</div>
+<div class="modal" id="exportModal" hidden>
+  <div class="modal-card">
+    <h2>导出学习记录</h2>
+    <p>选择格式，文件将直接下载到本地。</p>
+    <div class="export-grid">
+      <button class="export-opt" data-format="json"><b>JSON</b><span>完整作答与收藏数据，可重新导入</span></button>
+      <button class="export-opt" data-format="csv"><b>CSV</b><span>适合 Excel 查看与统计</span></button>
+      <button class="export-opt" data-format="md"><b>Markdown</b><span>可读的答题报告</span></button>
+    </div>
+    <button class="btn ghost" id="closeExport">取消</button>
+  </div>
+</div>
+<div class="img-lightbox" id="imgLightbox" hidden role="dialog" aria-modal="true">
+  <button class="img-lb-close" id="imgLightboxClose" aria-label="关闭">×</button>
+  <img id="imgLightboxImg" alt="程序运行结果">
+  <p class="img-lb-tip">点击空白处或按 Esc 关闭</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Markdown 资料阅读器：内容由 importer.js 复用 assets/rich.js 渲染 -->
+<div class="md-modal" id="mdReader" hidden role="dialog" aria-modal="true" aria-label="Markdown 资料阅读器">
+  <div class="md-shell">
+    <div class="md-bar">
+      <span class="md-title" id="mdTitle">资料预览</span>
+      <div class="md-tools">
+        <span class="md-meta" id="mdMeta"></span>
+        <button class="vbtn close" id="mdClose" title="关闭（Esc）" aria-label="关闭">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="md-body">
+      <aside class="md-toc" id="mdToc"></aside>
+      <div class="md-scroll" id="mdScroll"><article class="md-doc" id="mdDoc"></article></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/pdfjs/pdf.min.js?v=202612071"></script>
+<script src="assets/prism/prism.min.js?v=202612071"></script>
+<script src="assets/prism/prism-clike.min.js?v=202612071"></script>
+<script src="assets/prism/prism-c.min.js?v=202612071"></script>
+<script src="assets/prism/prism-cpp.min.js?v=202612071"></script>
+<script src="assets/prism/prism-line-numbers.min.js?v=202612071"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/marked/marked.min.js"></script>
+<script src="assets/purify/purify.min.js"></script>
+<script src="assets/rich.js"></script>
+<script src="assets/code-theme.js?v=202612071"></script>
+<script src="assets/library.js?v=202612071"></script>
+<script src="assets/app.js?v=202612071"></script>
+<script src="assets/md-parser.js?v=202612071"></script>
+<script src="assets/importer.js?v=202612071"></script>
+<script>window.OOP_MESSAGES_ENDPOINT = ''; /* 部署 Worker 后填写，如 https://oop-course-messages.xxx.workers.dev */</script>
+<script src="assets/contact.js?v=202612071"></script>
+<script src="assets/home.js?v=202612071"></script>
+<script src="assets/dashboard.js?v=202612071"></script>
+<script src="assets/nav.js?v=202612071"></script>
+<script src="assets/shell.js?v=202612071"></script>
+</body>
+</html>

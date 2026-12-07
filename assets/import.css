@@ -1,0 +1,155 @@
+/* Markdown 本地导入 · 样式
+   复用 styles.css / library.css 中的设计令牌（--surface / --line / --primary…），
+   不覆盖任何原有选择器，只新增 .imp-* 与 .md-* 两组类。 */
+
+/* ---------- 导入面板（资料库页内） ---------- */
+.imp-zone{
+  display:grid;grid-template-columns:1.12fr .88fr;gap:16px;
+  padding:16px;margin:0 0 28px;border-radius:var(--radius);
+  background:color-mix(in srgb,var(--primary) 4%,var(--surface));
+  border:1px solid var(--line);box-shadow:var(--shadow-sm)
+}
+.imp-copy h2{margin:7px 0 6px;font-family:var(--display);font-size:17px;letter-spacing:-.2px}
+.imp-copy p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:54ch}
+.imp-badge{
+  display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;letter-spacing:.5px;
+  color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent)
+}
+.imp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.imp-drop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:18px 14px;border-radius:12px;border:1.5px dashed var(--line-2);
+  background:var(--surface);color:var(--muted);text-align:center;
+  transition:border-color .2s,background .2s;cursor:pointer
+}
+.imp-drop svg{width:26px;height:26px;color:var(--faint);margin-bottom:3px}
+.imp-drop p{margin:0;font-size:13px;color:var(--ink-2)}
+.imp-drop small{font-size:11.5px;color:var(--faint)}
+.imp-drop:hover{border-color:color-mix(in srgb,var(--primary) 42%,var(--line));background:color-mix(in srgb,var(--primary) 3%,var(--surface))}
+.imp-drop.is-over{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--surface))}
+.imp-drop.is-over svg{color:var(--primary)}
+
+.imp-list{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.imp-list:empty{display:none}
+.imp-item{
+  display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line);font-size:12.5px;min-width:0
+}
+.imp-tag{
+  flex:none;padding:2px 8px;border-radius:999px;font-size:10.5px;letter-spacing:.4px;
+  color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)
+}
+.imp-tag.quiz{color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--surface));border-color:color-mix(in srgb,var(--accent) 26%,transparent)}
+.imp-name{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38ch}
+.imp-meta{color:var(--faint);font-size:11.5px;white-space:nowrap}
+.imp-spacer{flex:1}
+.imp-item .mini-btn{flex:none;padding:5px 10px;font-size:11.5px}
+
+/* 导入资料卡片：复用 .lib-card，只替换缩略图区域 */
+.imp-thumb{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  background:
+    radial-gradient(120% 120% at 0% 0%, color-mix(in srgb,var(--primary) 16%,transparent), transparent 62%),
+    linear-gradient(135deg,color-mix(in srgb,var(--primary) 7%,var(--surface)),color-mix(in srgb,var(--primary-2) 12%,var(--surface)));
+  border-bottom:1px solid var(--line)
+}
+.imp-thumb .imp-file-badge{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:1.4px;
+  padding:4px 11px;border-radius:7px;color:var(--primary);background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--primary) 22%,transparent)
+}
+.imp-thumb .imp-file-name{
+  font-size:11.5px;color:var(--muted);max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.imp-card .card-btns{flex-wrap:wrap}
+
+/* ---------- Markdown 阅读器 ---------- */
+.md-modal{
+  position:fixed;inset:0;z-index:82;display:grid;place-items:center;padding:24px;
+  background:rgba(6,12,24,.84);backdrop-filter:blur(10px);
+  animation:fadeIn .2s ease
+}
+.md-shell{
+  width:min(1080px,96vw);height:min(880px,92vh);display:flex;flex-direction:column;
+  border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 40px 100px -30px rgba(0,0,0,.72)
+}
+.md-bar{
+  display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;
+  background:var(--surface-2);border-bottom:1px solid var(--line)
+}
+.md-title{
+  font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw
+}
+.md-tools{margin-left:auto;display:flex;align-items:center;gap:5px}
+.md-meta{font-size:11.5px;color:var(--faint);margin-right:7px;white-space:nowrap}
+.md-body{flex:1;display:grid;grid-template-columns:238px 1fr;min-height:0}
+.md-toc{
+  overflow:auto;padding:14px 10px 26px;border-right:1px solid var(--line);
+  background:var(--surface-2);font-size:12.5px
+}
+.md-toc-head{
+  padding:0 8px 9px;font-size:10.5px;letter-spacing:1.7px;text-transform:uppercase;
+  color:var(--faint);font-weight:700
+}
+.md-toc a{
+  display:block;padding:5px 8px;border-radius:7px;color:var(--ink-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.md-toc a:hover{background:var(--surface);color:var(--ink)}
+.md-toc a.lv3{padding-left:20px;font-size:12px;color:var(--muted)}
+.md-toc p{margin:0;padding:6px 8px;color:var(--faint);font-size:12px}
+.md-empty{padding:14px;color:var(--faint);font-size:12px;text-align:center}
+.md-scroll{overflow:auto;padding:28px clamp(18px,4vw,42px) 70px;scroll-behavior:smooth}
+.md-doc{max-width:768px;margin:0 auto;font-size:14.5px;line-height:1.85;color:var(--ink)}
+.md-doc>*:first-child{margin-top:0}
+.md-doc h1{font-family:var(--display);font-size:26px;line-height:1.32;letter-spacing:-.5px;margin:0 0 16px}
+.md-doc h2{
+  font-family:var(--display);font-size:20px;letter-spacing:-.3px;
+  margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)
+}
+.md-doc h3{font-size:16px;margin:24px 0 9px}
+.md-doc h4{font-size:14.5px;margin:19px 0 7px}
+.md-doc h5,.md-doc h6{font-size:13.5px;margin:16px 0 6px;color:var(--ink-2)}
+.md-doc p{margin:0 0 12px}
+.md-doc ul,.md-doc ol{margin:0 0 12px;padding-left:22px}
+.md-doc li{margin:4px 0}
+.md-doc a{color:var(--primary);text-decoration:underline;text-underline-offset:2px}
+.md-doc blockquote{
+  margin:14px 0;padding:10px 16px;border-left:3px solid var(--primary);
+  background:var(--surface-2);border-radius:0 8px 8px 0;color:var(--muted)
+}
+.md-doc blockquote p:last-child{margin-bottom:0}
+.md-doc code{
+  font-family:var(--mono);font-size:.92em;padding:1px 5px;border-radius:5px;
+  background:var(--surface-2);border:1px solid var(--line)
+}
+.md-doc pre{
+  margin:0 0 14px;padding:14px 16px;overflow:auto;border-radius:10px;
+  background:var(--code-bg);border:1px solid var(--line)
+}
+.md-doc pre code{background:none;border:0;padding:0;color:var(--code-fg);font-size:12.5px;line-height:1.75}
+.md-doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.md-doc th,.md-doc td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.md-doc th{background:var(--surface-2);font-weight:600}
+.md-doc tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.md-doc img{max-width:100%;border-radius:8px}
+.md-doc hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.md-doc [id]{scroll-margin-top:18px}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:900px){
+  .imp-zone{grid-template-columns:1fr}
+  .md-modal{padding:0}
+  .md-shell{width:100vw;height:100vh;border-radius:0}
+  .md-body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .md-toc{max-height:150px;border-right:0;border-bottom:1px solid var(--line)}
+  .md-title{max-width:60vw}
+  .imp-item{flex-wrap:wrap}
+}
+@media (max-width:640px){
+  .imp-name{max-width:20ch}
+  .md-meta{display:none}
+}

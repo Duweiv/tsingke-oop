@@ -1,0 +1,7 @@
+/* 单页应用：视图容器与导航 */
+.spa-view[hidden]{display:none!important}
+.spa-view{min-height:calc(100vh - 64px)}
+/* 内嵌兼容：独立内容页隐藏自身导航 */
+html.embedded .topbar,
+html.embedded .footer{display:none!important}
+html.embedded body{overflow:auto}
